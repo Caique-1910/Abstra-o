@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programação Orientada a Objetos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="#">Guilherme Ribeiro</a>
+            <a href="#">Diego</a>
+            <a href="#">Caique</a>
+            <a href="#">Joao</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Programação Orientada a Objetos</h1>
+
+        <section>
+            <h2>O Universo da POO</h2>
+            <p>
+                A Programação Orientada a Objetos é um paradigma que transforma a maneira como desenvolvemos software. Em vez de apenas linhas de comando, pensamos em componentes organizados e eficientes. Para que isso funcione, utilizamos pilares fundamentais: <strong>Herança, Classes, Objetos, Polimorfismo, Encapsulamento e Abstração</strong>.
+            </p>
+
+            <div class="card">
+                <img src="assets/charge1.svg" alt="Meme sobre os fundamentos da programação">
+            </div>
+        </section>
+
+        <section>
+            <h2>O Conceito de Abstração</h2>
+            <p>
+                Abstrair é a arte de simplificar. No desenvolvimento, isso significa isolar apenas as propriedades e comportamentos essenciais de um objeto, ignorando detalhes que não agregam valor ao sistema. Ao modelar um sistema de veículos, por exemplo, focamos em funções como acelerar e frear, deixando de lado complexidades desnecessárias para o software.
+            </p>
+
+            <div class="card">
+                <img src="assets/charge2.svg" alt="Meme ilustrando a abstração no código">
+            </div>
+        </section>
+
+        <section>
+            <h2>Identificando o Problema: Redundância</h2>
+            <p class="highlight">
+                Um erro muito comum no início do aprendizado é a repetição desnecessária de lógica. Quando escrevemos o mesmo código em várias classes diferentes, criamos um sistema difícil de manter e propenso a erros manuais.
+            </p>
+
+            <p>Observe abaixo como as classes <strong>Leao</strong> e <strong>Gato</strong> possuem exatamente a mesma propriedade e o mesmo método de marcação de território:</p>
+
+            <pre><code>// Ambas as classes repetem 'Nome' e 'MarcaTerritorio'
+public class Leao {
+    public string Nome;
+    public void MarcaTerritorio() {
+        Console.WriteLine($"{Nome} está demarcando posse, aceita e chora.");
+    }
+    public void CacarEmBando() {
+        Console.WriteLine($"{Nome} está caçando com seus parças.")
+    }
+}
+
+public class Gato {
+    public string Nome;
+    public void MarcaTerritorio() {
+        Console.WriteLine($"{Nome} está demarcando posse, aceita e chora.");
+    }
+    public void UrinarAreia() { 
+        Console.WriteLine($"${Nome} está urinando em sua caixa de areia.);
+    }
+}</code></pre>
+
+            
+        </section>
+
+        <section>
+            <h2>A Solução: Herança e Reutilização</h2>
+            <p>
+                Para resolver a repetição, utilizamos a <strong>Abstração</strong> para identificar o que esses animais têm em comum. Como ambos são felinos, criamos uma classe base para centralizar os dados compartilhados. Isso torna o projeto escalável e muito mais limpo.
+            </p>
+
+            <pre><code>// Classe Base: Centraliza o que é comum a todos os felinos
+
+public abstract class Felino {
+    public string Nome;
+    public virtual void MarcarTerritorio() { 
+        Console.WriteLine($"{Nome} esta demarcando posse, aceita e chora."); 
+    }
+}
+
+// Classes Filhas: Herdam o comportamento e adicionam o que é único
+
+public class Gato : Felino {
+    public void UrinarAreia() { 
+        Console.WriteLine($"{Nome} está urinando em sua caixa de areia.); 
+    }
+}
+
+public class Leao : Felino {
+    public void CacarEmBando() {
+                 Console.WriteLine($"{Nome} está caçando com seus parças.")
+        }
+}</code></pre>
+
+            <p>No programa principal, a execução permanece idêntica para o usuário final, mas para o desenvolvedor, a estrutura agora é profissional e preparada para o crescimento.</p>
+
+            <pre><code>static void Main(string[] args) {
+    Leao Docinho = new Leao { Nome = "Docinho" };
+    Docinho.MarcarTerritorio(); // Vem da classe Felino
+    Docinho.CacarEmBando(); // Próprio da classe
+
+    Gato Zeus = new Gato { Nome = "Zeus" };
+    Zeus.MarcarTerritorio(); // Vem da classe Felino
+    Zeus.UrinarAreia(); // Próprio da classe
+}</code></pre>
+        </section>
+
+        <section>
+            <h2>Conclusão</h2>
+            <div class="highlight">
+                <p>
+                    Dominar a <strong>Abstração</strong> e a <strong>Herança</strong> permite construir sistemas com baixo acoplamento. Quando centralizamos comportamentos em classes base como <code>Felino</code>, qualquer alteração futura precisa ser feita em um único local, refletindo em todo o sistema automaticamente. Este é o diferencial de um desenvolvedor que projeta softwares inteligentes e fáceis de manter.
+                </p>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+
+</html>
