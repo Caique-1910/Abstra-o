@@ -56,20 +56,20 @@
 public class Leao {
     public string Nome;
     public void MarcaTerritorio() {
-        Console.WriteLine($"{Nome} esta demarcando posse, aceita e chora.");
+        Console.WriteLine($"{Nome} está demarcando posse, aceita e chora.");
     }
     public void CacarEmBando() {
-        Console.WriteLine($"{Nome} esta cacando com seus parças.")
+        Console.WriteLine($"{Nome} está caçando com seus parças.")
     }
 }
 
 public class Gato {
     public string Nome;
     public void MarcaTerritorio() {
-        Console.WriteLine($"{Nome} esta demarcando posse, aceita e chora.");
+        Console.WriteLine($"{Nome} está demarcando posse, aceita e chora.");
     }
     public void UrinarAreia() { 
-        Console.WriteLine($"${Nome} esta urinando em sua caixa de areia.);
+        Console.WriteLine($"${Nome} está urinando em sua caixa de areia.);
     }
 }</code></pre>
 
@@ -84,7 +84,7 @@ public class Gato {
 
             <pre><code>// Classe Base: Centraliza o que é comum a todos os felinos
 
-public class Felino {
+public abstract class Felino {
     public string Nome;
     public virtual void MarcarTerritorio() { 
         Console.WriteLine($"{Nome} esta demarcando posse, aceita e chora."); 
@@ -95,13 +95,13 @@ public class Felino {
 
 public class Gato : Felino {
     public void UrinarAreia() { 
-        Console.WriteLine($"${Nome} esta urinando em sua caixa de areia.); 
+        Console.WriteLine($"{Nome} está urinando em sua caixa de areia.); 
     }
 }
 
 public class Leao : Felino {
     public void CacarEmBando() {
-                 Console.WriteLine($"{Nome} esta cacando com seus parças.")
+                 Console.WriteLine($"{Nome} está caçando com seus parças.")
         }
 }</code></pre>
 
@@ -110,9 +110,11 @@ public class Leao : Felino {
             <pre><code>static void Main(string[] args) {
     Leao Docinho = new Leao { Nome = "Docinho" };
     Docinho.MarcarTerritorio(); // Vem da classe Felino
+    Docinho.CacarEmBando(); // Próprio da classe
 
     Gato Zeus = new Gato { Nome = "Zeus" };
     Zeus.MarcarTerritorio(); // Vem da classe Felino
+    Zeus.UrinarAreia(); // Próprio da classe
 }</code></pre>
         </section>
 
@@ -127,5 +129,6 @@ public class Leao : Felino {
     </main>
 
 </body>
+
 
 </html>
